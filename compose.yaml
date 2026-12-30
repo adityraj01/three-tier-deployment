@@ -1,5 +1,8 @@
 services:
 
+  # =========================
+  # MYSQL DATABASE
+  # =========================
   mysql:
     image: mysql:8.4
     restart: unless-stopped
@@ -25,6 +28,10 @@ services:
       retries: 10
       start_period: 40s
 
+  # =========================
+  # SPRING BOOT BACKEND
+  # =========================
+
   backend:
     build:
       context: ../../Downloads/spring-boot-app/exam-portal
@@ -48,9 +55,36 @@ services:
 
     networks:
       - backend-network
+      - application-network
+
+
+
+  # =========================
+  # FRONTEND
+  # =========================
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+
+    image: three-tier-frontend:1.0
+
+    restart: unless-stopped
+
+    ports:
+      - "8081:80"
+
+    depends_on:
+      - backend
+
+    networks:
+      - application-network
 
 networks:
-  backend-network:
+  application-network:
+    driver: bridge
+
+  database-network:
     driver: bridge
 
 volumes:
