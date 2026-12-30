@@ -5,6 +5,7 @@ services:
   # =========================
   mysql:
     image: mysql:8.4
+
     restart: unless-stopped
 
     environment:
@@ -17,7 +18,7 @@ services:
       - mysql_data:/var/lib/mysql
 
     networks:
-      - backend-network
+      - database-network
 
     healthcheck:
       test:
@@ -31,11 +32,10 @@ services:
   # =========================
   # SPRING BOOT BACKEND
   # =========================
-
   backend:
     build:
-      context: ../../Downloads/spring-boot-app/exam-portal
-      dockerfile: ../../Downloads/spring-boot-app/exam-portal/Dockerfile
+      context: ../backend
+      dockerfile: Dockerfile
 
     image: exam-portal-backend:1.0
 
@@ -54,10 +54,8 @@ services:
         condition: service_healthy
 
     networks:
-      - backend-network
+      - database-network
       - application-network
-
-
 
   # =========================
   # FRONTEND
@@ -67,12 +65,12 @@ services:
       context: ../frontend
       dockerfile: Dockerfile
 
-    image: three-tier-frontend:1.0
+    image: angular-frontend:1.0
 
     restart: unless-stopped
 
     ports:
-      - "8081:80"
+      - "4200:80"
 
     depends_on:
       - backend
