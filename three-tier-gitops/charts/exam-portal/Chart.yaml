@@ -1,0 +1,6 @@
+apiVersion: v2
+name: exam-portal
+description: Three-tier Angular-Spring Boot application using MySQL database.
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
