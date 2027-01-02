@@ -4,7 +4,7 @@ backend:
     springProfile: dev
   image:
     repository: exam-portal-backend
-    tag: "dev-42b023d056a032fad13743bf545026809983576b"
+    tag: "dev-a0436cfff767b0ea127525e503f314f3c77f46b4"
     pullPolicy: IfNotPresent
   service:
     port: 8080
