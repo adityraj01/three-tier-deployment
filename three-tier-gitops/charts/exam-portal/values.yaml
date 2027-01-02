@@ -32,7 +32,7 @@ frontend:
   replicaCount: 1
   image:
     repository: angular-frontend
-    tag: "dev-8152ff84336d80fa6e64394c54274afc676379ab"
+    tag: "dev-5413d82930cbb16e543991371cd05b6415240dd3"
     pullPolicy: IfNotPresent
   service:
     port: 80
